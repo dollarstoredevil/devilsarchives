@@ -36,8 +36,8 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   align-items: end;
   text-align: center;
   padding: 3rem var(--pad) 4rem;
-  background:
-    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.75)),
+ background:
+  linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.45)),
     url("assets/lily-bg.png") center / cover no-repeat,   /* add your grayscale lily photo here */
     var(--bg);
 }
