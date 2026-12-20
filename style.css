@@ -38,7 +38,7 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   padding: 3rem var(--pad) 4rem;
  background:
   linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.45)),
-    url("assets/lily-bg.png") center / cover no-repeat,   /* add your grayscale lily photo here */
+    url("https://i.pinimg.com/1200x/c6/61/c2/c661c2223c464fbff010b492f0235c47.jpg") center / cover no-repeat,   /* add your grayscale lily photo here */
     var(--bg);
 }
 
