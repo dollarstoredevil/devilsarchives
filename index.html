@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Devil's Archives</title>
   <meta name="description" content="An archive dedicated to @dollarstoredevil's works.">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    /* Sections only start hidden if site.js loads; otherwise everything stays visible */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.__siteReady) document.documentElement.classList.remove('js');
+    }, 1200);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -95,7 +101,7 @@
     <!-- LINKS AND OTHER -->
     <section id="links" class="section reveal">
       <div class="section-head">
-        <h2>Links</h2><span class="rule"></span><span class="eyebrow">III</span>
+        <h2>Links and Other</h2><span class="rule"></span><span class="eyebrow">III</span>
       </div>
 
       <h3 class="sub-label">Contact me here</h3>
