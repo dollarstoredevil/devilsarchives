@@ -6,25 +6,61 @@
   <title>The Library | Devil's Archives</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="library.css">
 </head>
 <body>
+  <a class="skip" href="#content">Skip to content</a>
   <div class="bg" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="home" href="index.html">Go to home?</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">Devil’s Archives</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="index.html">Home</a>
+        <a href="index.html#library" aria-current="page">Library</a>
+        <a href="index.html#resources">Resources</a>
+        <a href="index.html#links">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <p class="eyebrow">The Library</p>
+    <h1 class="display" id="page-title">&nbsp;</h1>
+    <div class="ornament" aria-hidden="true"><i></i></div>
+    <p class="page-sub" id="page-sub"></p>
+    <nav class="tabs" id="tabs" aria-label="Universes"></nav>
+
     <label class="search">
-      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>
       </svg>
       <span class="sr-only">Search characters and lorebooks</span>
-      <input id="search" type="search" placeholder="Search characters here" autocomplete="off">
+      <input id="search" type="search" placeholder="Search by name, tag or description" autocomplete="off">
+      <kbd class="kbd" aria-hidden="true">/</kbd>
     </label>
-  </header>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </section>
 
   <main id="content"></main>
   <p id="empty" class="empty" hidden>Nothing found. Try a different name or tag.</p>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <div class="footer-brand">Devil’s Archives</div>
+        <p class="footer-note">An archive dedicated to @dollarstoredevil’s works.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="index.html#resources">Resources</a>
+        <a href="index.html#links">Links</a>
+      </nav>
+      <div class="copy"><span>© 2026 dollarstoredevil</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
 
   <!-- Pop-up with the full details -->
   <dialog id="modal" aria-labelledby="m-name">
@@ -32,21 +68,22 @@
     <div class="m-grid">
       <img id="m-img" alt="">
       <div class="m-body">
-        <p class="caps m-kind" id="m-kind"></p>
-        <h2 class="script" id="m-name"></h2>
-        <p class="caps m-meta" id="m-meta"></p>
+        <p class="eyebrow" id="m-kind"></p>
+        <h2 class="display" id="m-name"></h2>
+        <p class="eyebrow m-meta" id="m-meta"></p>
         <ul class="tags" id="m-tags"></ul>
         <div class="m-desc" id="m-desc"></div>
         <div class="m-related" id="m-related" hidden>
-          <h3 class="caps" id="m-related-title"></h3>
+          <h3 class="eyebrow" id="m-related-title"></h3>
           <div class="chips" id="m-chips"></div>
         </div>
-        <div class="btn-row" id="m-actions"></div>
+        <div class="btn-row m-actions" id="m-actions"></div>
       </div>
     </div>
   </dialog>
 
   <script src="data.js"></script>
+  <script src="site.js"></script>
   <script src="library.js"></script>
 </body>
 </html>
