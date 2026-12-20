@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Library | Devil's Archives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="home" href="index.html">Go to home?</a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>
+      </svg>
+      <span class="sr-only">Search characters and lorebooks</span>
+      <input id="search" type="search" placeholder="Search characters here" autocomplete="off">
+    </label>
+  </header>
+
+  <main id="content"></main>
+  <p id="empty" class="empty" hidden>Nothing found. Try a different name or tag.</p>
+
+  <!-- Pop-up with the full details -->
+  <dialog id="modal" aria-labelledby="m-name">
+    <button class="close" id="m-close" type="button" aria-label="Close">✕</button>
+    <div class="m-grid">
+      <img id="m-img" alt="">
+      <div class="m-body">
+        <p class="caps m-kind" id="m-kind"></p>
+        <h2 class="script" id="m-name"></h2>
+        <p class="caps m-meta" id="m-meta"></p>
+        <ul class="tags" id="m-tags"></ul>
+        <div class="m-desc" id="m-desc"></div>
+        <div class="m-related" id="m-related" hidden>
+          <h3 class="caps" id="m-related-title"></h3>
+          <div class="chips" id="m-chips"></div>
+        </div>
+        <div class="btn-row" id="m-actions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

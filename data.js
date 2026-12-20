@@ -1,0 +1,145 @@
+/* ==========================================================
+   EDIT THIS FILE to manage your library. No other file needs
+   changing when you add characters or lorebooks.
+
+   1. Add the character/lorebook under "characters" / "lorebooks".
+   2. Add its id to a section's "items" list inside a universe.
+   3. Put its files in the folders named below.
+
+   Folders:  assets/characters/   assets/lorebooks/
+             downloads/cards/     downloads/json/
+   ========================================================== */
+window.LIBRARY = {
+
+  /* ---- UNIVERSES (the pages the home-page cards link to) ----
+     library.html?u=standalone  ->  "standalone"
+     align: "left" or "right" puts the heading + line on that side.
+     Sections show in this order, so you can mix characters and lorebooks. */
+  universes: {
+    "standalone": {
+      title: "Standalone Cards",
+      sections: [
+        { title: "Group One", align: "left",  items: ["char-1", "char-2", "char-3", "char-4"] },
+        { title: "Lorebooks", align: "left",  items: ["lore-1", "lore-2", "lore-3"] },
+        { title: "Group Two", align: "right", items: ["char-5", "char-6"] }
+      ]
+    },
+    "universe-1": {
+      title: "Universe I Cards",
+      sections: [
+        { title: "Group One", align: "left", items: ["char-2", "char-5"] },
+        { title: "Lorebooks", align: "left", items: ["lore-1"] }
+      ]
+    },
+    "universe-2": {
+      title: "Universe II Cards",
+      sections: [
+        { title: "Group One", align: "left", items: ["char-3", "char-6"] },
+        { title: "Lorebooks", align: "left", items: ["lore-2", "lore-3"] }
+      ]
+    }
+  },
+
+  /* ---- CHARACTERS ----
+     lorebooks: ids from the lorebooks list below. The "N lorebooks" count
+     is worked out from this. Leave out any field you don't have; its
+     button simply won't show. Separate description paragraphs with a blank line. */
+  characters: {
+    "char-1": {
+      name: "Character One",
+      image: "assets/characters/char-1.png",
+      tags: ["Fantasy", "Slow burn", "Male"],
+      brief: "A short teaser shown when hovering over the card. One or two sentences.",
+      description: "The full description appears in the pop-up.\n\nA second paragraph goes here. Put the plot, personality, scenario, or content notes.",
+      janitorUrl: "https://janitorai.com/characters/your-link",
+      cardFile: "downloads/cards/char-1.png",
+      jsonFile: "downloads/json/char-1.json",
+      lorebooks: ["lore-1", "lore-2"]
+    },
+    "char-2": {
+      name: "Character Two",
+      image: "assets/characters/char-2.png",
+      tags: ["Modern", "Angst"],
+      brief: "Another short teaser for hover.",
+      description: "Full description for Character Two.",
+      janitorUrl: "https://janitorai.com/characters/your-link",
+      cardFile: "downloads/cards/char-2.png",
+      jsonFile: "downloads/json/char-2.json",
+      lorebooks: ["lore-1"]
+    },
+    "char-3": {
+      name: "Character Three",
+      image: "assets/characters/char-3.png",
+      tags: ["Gothic", "Villain"],
+      brief: "Teaser text for Character Three.",
+      description: "Full description for Character Three.",
+      janitorUrl: "https://janitorai.com/characters/your-link",
+      cardFile: "downloads/cards/char-3.png",
+      jsonFile: "downloads/json/char-3.json",
+      lorebooks: ["lore-3"]
+    },
+    "char-4": {
+      name: "Character Four",
+      image: "assets/characters/char-4.png",
+      tags: ["Romance"],
+      brief: "Teaser text for Character Four.",
+      description: "Full description for Character Four.",
+      janitorUrl: "https://janitorai.com/characters/your-link",
+      cardFile: "downloads/cards/char-4.png",
+      jsonFile: "downloads/json/char-4.json",
+      lorebooks: []
+    },
+    "char-5": {
+      name: "Character Five",
+      image: "assets/characters/char-5.png",
+      tags: ["Sci-fi", "Found family"],
+      brief: "Teaser text for Character Five.",
+      description: "Full description for Character Five.",
+      janitorUrl: "https://janitorai.com/characters/your-link",
+      cardFile: "downloads/cards/char-5.png",
+      jsonFile: "downloads/json/char-5.json",
+      lorebooks: ["lore-2"]
+    },
+    "char-6": {
+      name: "Character Six",
+      image: "assets/characters/char-6.png",
+      tags: ["Fantasy", "Court intrigue"],
+      brief: "Teaser text for Character Six.",
+      description: "Full description for Character Six.",
+      janitorUrl: "https://janitorai.com/characters/your-link",
+      cardFile: "downloads/cards/char-6.png",
+      jsonFile: "downloads/json/char-6.json",
+      lorebooks: ["lore-1", "lore-3"]
+    }
+  },
+
+  /* ---- LOREBOOKS ----
+     "Used by N characters" is worked out from the characters' lorebooks lists. */
+  lorebooks: {
+    "lore-1": {
+      name: "Lorebook One",
+      image: "assets/lorebooks/lore-1.png",
+      tags: ["World", "Locations"],
+      brief: "A short teaser about what this lorebook covers.",
+      description: "Full description of the lorebook: what entries it has and how to use it.",
+      janitorUrl: "https://janitorai.com/scripts/your-link",
+      jsonFile: "downloads/json/lore-1.json"
+    },
+    "lore-2": {
+      name: "Lorebook Two",
+      image: "assets/lorebooks/lore-2.png",
+      tags: ["History"],
+      brief: "Teaser for Lorebook Two.",
+      description: "Full description for Lorebook Two.",
+      jsonFile: "downloads/json/lore-2.json"
+    },
+    "lore-3": {
+      name: "Lorebook Three",
+      image: "assets/lorebooks/lore-3.png",
+      tags: ["Magic system"],
+      brief: "Teaser for Lorebook Three.",
+      description: "Full description for Lorebook Three.",
+      jsonFile: "downloads/json/lore-3.json"
+    }
+  }
+};
