@@ -13,6 +13,8 @@
   --gutter: clamp(1.25rem, 5vw, 3rem);
   --wrap: min(1180px, 100% - 2 * var(--gutter));
   --ease: cubic-bezier(.2, .7, .2, 1);
+  /* BACKGROUND PHOTO: paste your direct image link between the quotes below */
+  --lily: url("https://ella.janitorai.com/media-approved/BWcHQObBK9Dj7MXs3uYJj.webp");
   /* How dark the lily photo is. 0 = fully visible, 1 = black. Try 0.2 to 0.6 */
   --bg-dim-top: .25;
   --bg-dim-bottom: .55;
@@ -38,7 +40,7 @@ a { color: inherit; text-decoration: none; }
   position: fixed; inset: 0; z-index: -2;
   background:
     linear-gradient(rgba(6,6,6,var(--bg-dim-top)), rgba(6,6,6,var(--bg-dim-bottom))),
-    url("https://ella.janitorai.com/media-approved/BWcHQObBK9Dj7MXs3uYJj.webp") center / cover no-repeat,
+    var(--lily) center / cover no-repeat,
     var(--ink);
 }
 body::after {
