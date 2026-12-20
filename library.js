@@ -10,7 +10,7 @@
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
   const FALLBACK = 'assets/placeholder.svg';
 
-  // Work out which characters use each lorebook (automatic)
+  // Which characters use each lorebook (worked out automatically)
   const usedBy = {};
   Object.keys(D.characters).forEach((id) => {
     (D.characters[id].lorebooks || []).forEach((lb) => {
@@ -34,46 +34,70 @@
     img.onerror = () => { img.onerror = null; img.src = FALLBACK; };
     img.src = src || FALLBACK;
   };
+  const base = () => location.pathname + location.search;
 
   // Which universe? library.html?u=universe-1
   const content = $('#content');
-  const key = new URLSearchParams(location.search).get('u') || Object.keys(D.universes)[0];
+  const keys = Object.keys(D.universes);
+  const key = new URLSearchParams(location.search).get('u') || keys[0];
   const universe = D.universes[key];
 
+  // Universe tabs
+  $('#tabs').append(...keys.map((k) => {
+    const a = el('a', 'tab', D.universes[k].title);
+    a.href = 'library.html?u=' + k;
+    if (k === key) a.setAttribute('aria-current', 'page');
+    return a;
+  }));
+
   if (!universe) {
-    content.append(el('p', 'empty', 'That universe does not exist.'));
+    $('#page-title').textContent = 'Not found';
+    $('#page-sub').textContent = 'That universe does not exist. Pick one above.';
+    $('.search').hidden = true;
     return;
   }
-  document.title = universe.title + ' | Devil\u2019s Archives';
 
-  // Build the page
+  document.title = universe.title + ' | Devil\u2019s Archives';
+  $('#page-title').textContent = universe.title;
+
+  const ids = [...new Set(universe.sections.flatMap((s) => s.items))].filter(lookup);
+  const nChars = ids.filter((i) => kindOf(i) === 'character').length;
+  const nBooks = ids.length - nChars;
+  $('#page-sub').textContent = [
+    nChars ? plural(nChars, 'character') : '',
+    nBooks ? plural(nBooks, 'lorebook') : ''
+  ].filter(Boolean).join('  ·  ');
+
+  // Build sections
   const sections = [];
+  let total = 0;
   universe.sections.forEach((sec) => {
     const wrap = el('section', 'section');
-    const head = el('div', 'heading heading--' + (sec.align === 'right' ? 'right' : 'left'));
-    const h2 = el('h2', 'script', sec.title);
-    const hr = el('hr');
-    if (sec.align === 'right') head.append(hr, h2); else head.append(h2, hr);
+    const items = sec.items.filter(lookup);
+    const kind = items.length ? kindOf(items[0]) : 'character';
 
-    const row = el('div', 'row');
-    const tiles = [];
-    sec.items.forEach((id) => {
-      const t = makeTile(id);
-      if (t) { row.append(t); tiles.push(t); }
-    });
-    wrap.append(head, row);
+    const head = el('div', 'section-head');
+    head.append(
+      el('h2', null, sec.title),
+      el('span', 'rule'),
+      el('span', 'eyebrow', plural(items.length, kind))
+    );
+
+    const grid = el('div', 'grid grid--' + kind);
+    const tiles = items.map((id) => makeTile(id));
+    grid.append(...tiles);
+    total += tiles.length;
+
+    wrap.append(head, grid);
     content.append(wrap);
     sections.push({ node: wrap, tiles });
   });
 
   function makeTile(id) {
     const item = lookup(id);
-    if (!item) { console.warn('data.js: no character or lorebook with id', id); return null; }
-    const kind = kindOf(id);
-    const b = el('button', 'tile tile--' + kind);
-    b.type = 'button';
-    b.setAttribute('aria-label', item.name);
-    b.dataset.search = [item.name, (item.tags || []).join(' '), item.brief, item.description]
+    const a = el('a', 'tile tile--' + kindOf(id));
+    a.href = base() + '#' + id;
+    a.dataset.search = [item.name, (item.tags || []).join(' '), item.brief, item.description]
       .join(' ').toLowerCase();
 
     const img = el('img');
@@ -82,23 +106,29 @@
 
     const ov = el('div', 'tile__overlay');
     ov.append(
-      el('h3', 'script tile__title', item.name),
       el('p', 'tile__brief', item.brief || ''),
       tagsList(item.tags, 4),
-      el('p', 'caps tile__meta', metaLine(id))
+      el('p', 'tile__meta', metaLine(id))
     );
-    b.append(img, ov, el('span', 'tile__caption caps', item.name));
-    b.addEventListener('click', () => openItem(id));
-    return b;
+
+    const media = el('div', 'tile__media');
+    media.append(img, ov);
+    a.append(media, el('span', 'tile__name', item.name));
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      openItem(id);
+    });
+    return a;
   }
 
   // Search
   const search = $('#search');
   const empty = $('#empty');
+  const count = $('#result-count');
   search.addEventListener('input', () => {
     const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    document.body.classList.toggle('searching', words.length > 0);
-    let any = false;
+    let shown = 0;
     sections.forEach(({ node, tiles }) => {
       let visible = 0;
       tiles.forEach((t) => {
@@ -107,9 +137,10 @@
         if (show) visible++;
       });
       node.hidden = visible === 0;
-      if (visible) any = true;
+      shown += visible;
     });
-    empty.hidden = any;
+    empty.hidden = shown > 0;
+    count.textContent = words.length ? `Showing ${shown} of ${total}` : '';
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && document.activeElement !== search && !$('#modal').open) {
@@ -119,7 +150,6 @@
 
   // Pop-up
   const modal = $('#modal');
-  const base = () => location.pathname + location.search;
 
   function openItem(id) {
     const item = lookup(id);
@@ -131,43 +161,36 @@
     $('#m-kind').textContent = kind === 'character' ? 'Character card' : 'Lorebook';
     $('#m-name').textContent = item.name;
     $('#m-meta').textContent = metaLine(id);
-
-    const tags = $('#m-tags');
-    tags.replaceChildren(...(item.tags || []).map((t) => el('li', null, t)));
-
-    const desc = $('#m-desc');
-    desc.replaceChildren(
+    $('#m-tags').replaceChildren(...(item.tags || []).map((t) => el('li', null, t)));
+    $('#m-desc').replaceChildren(
       ...String(item.description || item.brief || '')
         .split(/\n\s*\n/).filter(Boolean).map((p) => el('p', null, p))
     );
 
-    // Related: lorebooks a character uses, or characters that use a lorebook
-    const relIds = kind === 'character' ? (item.lorebooks || []) : (usedBy[id] || []);
-    const related = $('#m-related');
-    related.hidden = relIds.length === 0;
+    // Lorebooks a character uses, or characters that use a lorebook
+    const relIds = (kind === 'character' ? (item.lorebooks || []) : (usedBy[id] || [])).filter(lookup);
+    $('#m-related').hidden = relIds.length === 0;
     $('#m-related-title').textContent = kind === 'character' ? 'Lorebooks used' : 'Used by';
-    $('#m-chips').replaceChildren(
-      ...relIds.filter(lookup).map((rid) => {
-        const c = el('button', 'chip', lookup(rid).name);
-        c.type = 'button';
-        c.addEventListener('click', () => openItem(rid));
-        return c;
-      })
-    );
+    $('#m-chips').replaceChildren(...relIds.map((rid) => {
+      const c = el('button', 'chip', lookup(rid).name);
+      c.type = 'button';
+      c.addEventListener('click', () => openItem(rid));
+      return c;
+    }));
 
-    // Buttons
+    // Buttons: the first download is the main one
     const actions = $('#m-actions');
     actions.replaceChildren();
-    const link = (label, href, cls, download) => {
+    const add = (label, href, cls, download) => {
       const a = el('a', 'btn ' + cls, label);
       a.href = href;
       if (download) a.download = href.split('/').pop();
       else { a.target = '_blank'; a.rel = 'noopener'; }
       actions.append(a);
     };
-    if (item.janitorUrl) link('View on JanitorAI', item.janitorUrl, '', false);
-    if (item.cardFile)   link('Download card', item.cardFile, 'btn--solid', true);
-    if (item.jsonFile)   link('Download JSON', item.jsonFile, 'btn--solid', true);
+    if (item.cardFile) add('Download card', item.cardFile, 'btn--primary', true);
+    if (item.jsonFile) add('Download JSON', item.jsonFile, item.cardFile ? '' : 'btn--primary', true);
+    if (item.janitorUrl) add('View on JanitorAI ↗', item.janitorUrl, '', false);
 
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
