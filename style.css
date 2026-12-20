@@ -75,10 +75,6 @@ body::after {
 .nav a:hover, .nav a[aria-current] { color: var(--paper); }
 .nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
 
-/* Decorative divider */
-.ornament { display: flex; align-items: center; gap: 1rem; width: min(300px, 70%); margin: 1.4rem auto; color: var(--line-2); }
-.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
-.ornament i { width: 7px; height: 7px; border: 1px solid var(--silver); transform: rotate(45deg); }
 
 /* HERO */
 .hero {
