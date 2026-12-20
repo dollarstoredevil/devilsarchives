@@ -75,6 +75,10 @@ body::after {
 .nav a:hover, .nav a[aria-current] { color: var(--paper); }
 .nav a:hover::after, .nav a[aria-current]::after { transform: scaleX(1); }
 
+/* Decorative divider */
+.ornament { display: flex; align-items: center; gap: 1rem; width: min(300px, 70%); margin: 1.4rem auto; color: var(--line-2); }
+.ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: currentColor; }
+.ornament i { width: 7px; height: 7px; border: 1px solid var(--silver); transform: rotate(45deg); }
 
 /* HERO */
 .hero {
@@ -90,6 +94,7 @@ body::after {
 .mirror {
   position: relative; width: clamp(170px, 20vw, 250px); aspect-ratio: 5 / 7;
   filter: drop-shadow(0 24px 40px rgba(0,0,0,.65));
+  animation: float 9s ease-in-out infinite;
 }
 .mirror__view { position: absolute; left: 17%; top: 20%; width: 66%; height: 60%; object-fit: cover; border-radius: 50%; }
 .mirror__frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -193,4 +198,15 @@ body::after {
   .mirror, .hero__cta span { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   * { transition-duration: .01ms !important; }
+}
+
+/* Phones: library cards on the home page scroll sideways */
+@media (max-width: 720px) {
+  .collections {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) 1rem;
+    scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .collections::-webkit-scrollbar { display: none; }
+  .collection { flex: 0 0 80%; scroll-snap-align: start; }
 }
