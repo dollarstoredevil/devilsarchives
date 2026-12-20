@@ -111,3 +111,16 @@
   .m-grid { grid-template-columns: 1fr; }
   #m-img { max-width: 300px; }
 }
+
+/* Phones: each row of cards scrolls sideways */
+@media (max-width: 720px) {
+  .grid {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) 1rem;
+    scroll-padding-inline: var(--gutter); scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar { display: none; }
+  .grid .tile { scroll-snap-align: start; }
+  .grid--character .tile { flex: 0 0 min(58vw, 230px); }
+  .grid--lorebook .tile { flex: 0 0 80%; }
+}
