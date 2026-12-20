@@ -36,8 +36,8 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   align-items: end;
   text-align: center;
   padding: 3rem var(--pad) 4rem;
- background:
-  linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.45)),
+  background:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.75)),
     url("https://i.pinimg.com/1200x/c6/61/c2/c661c2223c464fbff010b492f0235c47.jpg") center / cover no-repeat,   /* add your grayscale lily photo here */
     var(--bg);
 }
@@ -69,10 +69,7 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   text-align: center;
   font-size: clamp(1rem, 2.2vw, 1.6rem);
   color: var(--muted);
-  padding: 0 var(--pad);
-  border-top: 4px solid var(--line);
-  margin: 0 auto;
-  width: min(86%, 1000px);
+  padding: 1.75rem var(--pad);
 }
 .nav a:hover { color: var(--text); }
 
@@ -99,12 +96,21 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   grid-auto-flow: column;
   grid-auto-columns: clamp(250px, 28.7vw, 392px);
   gap: clamp(1.5rem, 5vw, 4.5rem);
-  padding: 0 var(--pad) 1rem;
+  padding: .5rem var(--pad) 1.5rem;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-color: var(--line) transparent;
 }
-.card { display: block; scroll-snap-align: start; text-align: center; }
+.card {
+  display: block;
+  scroll-snap-align: start;
+  text-align: center;
+  padding: 1rem 1rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  transition: border-color .2s, background .2s;
+}
+.card:hover, .card:focus-visible { border-color: var(--line); background: #0b0b0b; }
 .card img {
   display: block;
   width: 100%;
@@ -112,8 +118,8 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   object-fit: cover;
   border-radius: 14px;
 }
-.card h3 { font-size: 1rem; margin: .7rem 0 .4rem; }
-.card p  { margin: 0; font-size: .9rem; color: var(--muted); }
+.card h3 { font-size: 1rem; margin: 1rem 0 .6rem; }
+.card p  { margin: 0; padding: 0 .5rem; font-size: .9rem; color: var(--muted); }
 .card:hover h3 { text-decoration: underline; text-underline-offset: 6px; }
 
 /* LABELS & BOXES */
@@ -124,7 +130,33 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   border: 2px solid #8a8a8a;
   padding: 1.5rem;
 }
-.contact { margin: 0 var(--pad); min-height: 120px; }
+.contact { margin: 0 var(--pad) 3rem; }
+
+/* BUTTONS */
+.btn-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.box .btn-row { padding: .5rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 11rem;
+  padding: .85rem 1.75rem;
+  border: 1px solid #8a8a8a;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: .8rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  background: transparent;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.btn:hover, .btn:focus-visible { background: var(--text); color: #000; border-color: var(--text); }
+.btn:active { transform: translateY(1px); }
+
+/* contact buttons: filled, so they read as the main action */
+.btn--solid { background: #1e1e1e; border-color: #3a3a3a; }
+.btn--solid:hover, .btn--solid:focus-visible { background: var(--text); border-color: var(--text); }
 
 .heading--short h2 { white-space: nowrap; }
 #links { padding-bottom: 0; }
@@ -144,4 +176,5 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
   .heading--left, .heading--right { gap: .75rem; }
   .nav { font-size: .95rem; }
   .footer { min-height: 200px; }
+  .btn { flex: 1 1 100%; }
 }
