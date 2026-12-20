@@ -90,7 +90,6 @@ body::after {
 .mirror {
   position: relative; width: clamp(170px, 20vw, 250px); aspect-ratio: 5 / 7;
   filter: drop-shadow(0 24px 40px rgba(0,0,0,.65));
-  animation: float 9s ease-in-out infinite;
 }
 .mirror__view { position: absolute; left: 17%; top: 20%; width: 66%; height: 60%; object-fit: cover; border-radius: 50%; }
 .mirror__frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
