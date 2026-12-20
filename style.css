@@ -14,7 +14,7 @@
   --wrap: min(1180px, 100% - 2 * var(--gutter));
   --ease: cubic-bezier(.2, .7, .2, 1);
   /* BACKGROUND PHOTO: paste your direct image link between the quotes below */
-  --lily: url("https://ella.janitorai.com/media-approved/BWcHQObBK9Dj7MXs3uYJj.webp");
+  --lily: url("assets/lily-bg.jpg");
   /* How dark the lily photo is. 0 = fully visible, 1 = black. Try 0.2 to 0.6 */
   --bg-dim-top: .25;
   --bg-dim-bottom: .55;
