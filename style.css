@@ -35,7 +35,7 @@ a { color: inherit; text-decoration: none; }
   position: fixed; inset: 0; z-index: -2;
   background:
     linear-gradient(rgba(6,6,6,.66), rgba(6,6,6,.8)),
-    url("assets/lily-bg.jpg") center / cover no-repeat,
+    url("https://i.pinimg.com/1200x/c6/61/c2/c661c2223c464fbff010b492f0235c47.jpg") center / cover no-repeat,
     var(--ink);
 }
 body::after {
