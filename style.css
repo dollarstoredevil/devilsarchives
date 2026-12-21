@@ -30,9 +30,6 @@ img{max-width:100%}a{color:inherit;text-decoration:none}
 .nav a:hover{background:var(--acc);color:#111;transform:translateY(-2px)}
 .nav a[aria-current]{border-color:var(--ln2)}
 
-.ornament{display:flex;align-items:center;gap:1rem;width:min(300px,70%);margin:1.4rem auto;color:var(--ln2)}
-.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:currentColor}
-.ornament i{width:7px;height:7px;border:1px solid var(--mut);transform:rotate(45deg)}
 
 /* hero */
 .hero{min-height:calc(100svh - 5rem);display:grid;place-items:center;text-align:center;padding:1rem var(--gutter) 3rem}
