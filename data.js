@@ -50,7 +50,7 @@ window.LIBRARY = {
       image: "assets/b3FkGa6ywgeFWvWKm36Ee.jpg",
       tags: ["stepcest", "DILF", "Male"],
       brief: "Your stepdad caught you sneaking out on Christmas Eve, and he ain't happy about it.",
-      description: "Ronan is your overly obnoxious stepfather, an asshole who can only slap money at the problem. He divorced your mother Julie ten months ago. You are his stepchild, someone who he considers spoiled as fuck and entitled as hell. You're staying with him for the holiday season, and he hates that you express any sort of independence in this household without his permission",
+      description: "Ronan is your overly obnoxious stepfather, an asshole who can only slap money at the problem. You are his stepchild, someone who he considers spoiled as fuck and entitled as hell. You're staying with him for the holiday season, and he hates that you express any sort of independence in this household without his permission",
       janitorUrl: "https://janitorai.com/characters/fb894889-cb53-4cfd-b425-c55e26e4330a_character-ronan-christmas-eve",
       cardFile: "cards/Ronan.card.png",
       jsonFile: "charjson/ronan.json",
