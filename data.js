@@ -19,7 +19,7 @@ window.LIBRARY = {
     "standalone": {
       title: "Standalone Cards",
       sections: [
-        { title: "Group One", align: "left",  items: ["char-1", "char-2", "char-3", "char-4"] },
+        { title: "Group One", align: "left",  items: ["ronan", "char-2", "char-3", "char-4"] },
         { title: "Lorebooks", align: "left",  items: ["lore-1", "lore-2", "lore-3"] },
         { title: "Group Two", align: "right", items: ["char-5", "char-6"] }
       ]
@@ -45,16 +45,16 @@ window.LIBRARY = {
      is worked out from this. Leave out any field you don't have; its
      button simply won't show. Separate description paragraphs with a blank line. */
   characters: {
-    "char-1": {
-      name: "Character One",
-      image: "assets/characters/char-1.png",
-      tags: ["Fantasy", "Slow burn", "Male"],
-      brief: "A short teaser shown when hovering over the card. One or two sentences.",
-      description: "The full description appears in the pop-up.\n\nA second paragraph goes here. Put the plot, personality, scenario, or content notes.",
-      janitorUrl: "https://janitorai.com/characters/your-link",
-      cardFile: "downloads/cards/char-1.png",
-      jsonFile: "downloads/json/char-1.json",
-      lorebooks: ["lore-1", "lore-2"]
+    "ronan": {
+      name: "Ronan",
+      image: "assets/b3FkGa6ywgeFWvWKm36Ee.jpg",
+      tags: ["stepcest", "DILF", "Male"],
+      brief: "Your stepdad caught you sneaking out on Christmas Eve, and he ain't happy about it.",
+      description: "Ronan is your overly obnoxious stepfather, an asshole who can only slap money at the problem. He divorced your mother Julie ten months ago. You are his stepchild, someone who he considers spoiled as fuck and entitled as hell. You're staying with him for the holiday season, and he hates that you express any sort of independence in this household without his permission",
+      janitorUrl: "https://janitorai.com/characters/fb894889-cb53-4cfd-b425-c55e26e4330a_character-ronan-christmas-eve",
+      cardFile: "cards/Ronan.card.png",
+      jsonFile: "charjson/ronan.json",
+      lorebooks: []
     },
     "char-2": {
       name: "Character Two",
