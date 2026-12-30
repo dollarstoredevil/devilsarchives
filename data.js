@@ -19,15 +19,14 @@ window.LIBRARY = {
     "standalone": {
       title: "Standalone Cards",
       sections: [
-        { title: "Group One", align: "left",  items: ["ronan", "char-2", "char-3", "char-4"] },
-        { title: "Lorebooks", align: "left",  items: ["lore-1", "lore-2", "lore-3"] },
-        { title: "Group Two", align: "right", items: ["char-5", "char-6"] }
+        { title: "Group One", align: "left",  items: ["ronan", "char-5", "char-3", "char-4"] },
+        { title: "Lorebooks", align: "left",  items: ["lore-1", "lore-2", "lore-3"] }
       ]
     },
     "universe-1": {
-      title: "Universe I Cards",
+      title: "Virelle Cards",
       sections: [
-        { title: "Group One", align: "left", items: ["char-2", "char-5"] },
+        { title: "Knights of Aegis", align: "left", items: ["roy", "char-5"] },
         { title: "Lorebooks", align: "left", items: ["lore-1"] }
       ]
     },
@@ -56,16 +55,16 @@ window.LIBRARY = {
       jsonFile: "charjson/ronan.json",
       lorebooks: []
     },
-    "char-2": {
-      name: "Character Two",
-      image: "assets/characters/char-2.png",
-      tags: ["Modern", "Angst"],
-      brief: "Another short teaser for hover.",
-      description: "Full description for Character Two.",
-      janitorUrl: "https://janitorai.com/characters/your-link",
-      cardFile: "downloads/cards/char-2.png",
-      jsonFile: "downloads/json/char-2.json",
-      lorebooks: ["lore-1"]
+    "roy": {
+      name: "Roy",
+      image: "assets/Jvjsu47rg8_gaAnkaFzw6.webp",
+      tags: ["historical", "hurt/comfort"],
+      brief: "You were promised to a god. Now you belong to a warlord.",
+      description: "Roy isn't a soft man. He knows it. He's a blade, a weapon meant for war, nothing more. As one of the most competent knights among Aegis, he was assigned to complete this one task: take down a cult. After the four-year war that led to the breakdown of Soladis, cult practices have been banned all across Virelle, especially the practice of 'Bride of God', a brainwashing sacrificial ritual where select cult members are stripped of their identity, reducing their lives to believing they are meant to marry a god. The marriage? It involves the bride being killed. He saved you from being butchered.",
+      janitorUrl: "https://janitorai.com/characters/20b710a4-9d46-43d2-b468-5b8ba754a41d_character-roy-gods-bride",
+      cardFile: "cards/Roy.card.png",
+      jsonFile: "charjson/Roy.json",
+      lorebooks: []
     },
     "char-3": {
       name: "Character Three",
