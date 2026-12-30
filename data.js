@@ -28,25 +28,25 @@ window.LIBRARY = {
       sections: [
         { title: "Virelle", align: "left", items: ["roy", "char-5"] },
         { title: "Virelle Lorebooks", align: "left", items: ["lore-1"] },
-        { title: "Draugsund", align: "left", items: ["roy", "char-5"] },
+        { title: "Draugsund", align: "left", items: ["char-5"] },
         { title: "Draugsund Lorebooks", align: "left", items: ["lore-2"] }
       ]
     },
     "university": {
       title: "St. Jude Cards",
       sections: [
-        { title: "The Families", align: "left", items: ["roy", "char-5"] },
+        { title: "The Families", align: "left", items: ["char-5"] },
         { title: "The Families Lorebooks", align: "left", items: ["lore-1"] },
-        { title: "MKK", align: "left", items: ["roy", "char-5"] },
+        { title: "MKK", align: "left", items: ["char-5"] },
         { title: "MKK Lorebooks", align: "left", items: ["lore-1"] }
       ]
     },
     "blackjack": {
       title: "BlackJack Cards",
       sections: [
-        { title: "The Families", align: "left", items: ["roy", "char-5"] },
+        { title: "The Families", align: "left", items: ["char-5"] },
         { title: "The Families Lorebooks", align: "left", items: ["lore-1"] },
-        { title: "MKK", align: "left", items: ["roy", "char-5"] },
+        { title: "MKK", align: "left", items: ["char-5"] },
         { title: "MKK Lorebooks", align: "left", items: ["lore-1"] }
       ]
     },
