@@ -23,18 +23,38 @@ window.LIBRARY = {
         { title: "Lorebooks", align: "left",  items: ["lore-1", "lore-2", "lore-3"] }
       ]
     },
-    "universe-1": {
-      title: "Virelle Cards",
+    "soladis": {
+      title: "Great Empire of Soladis Cards",
       sections: [
-        { title: "Knights of Aegis", align: "left", items: ["roy", "char-5"] },
-        { title: "Lorebooks", align: "left", items: ["lore-1"] }
+        { title: "Virelle", align: "left", items: ["roy", "char-5"] },
+        { title: "Virelle Lorebooks", align: "left", items: ["lore-1"] },
+        { title: "Draugsund", align: "left", items: ["roy", "char-5"] },
+        { title: "Draugsund Lorebooks", align: "left", items: ["lore-2"] }
       ]
     },
-    "universe-2": {
-      title: "Universe II Cards",
+    "university": {
+      title: "St. Jude Cards",
       sections: [
-        { title: "Group One", align: "left", items: ["char-3", "char-6"] },
-        { title: "Lorebooks", align: "left", items: ["lore-2", "lore-3"] }
+        { title: "The Families", align: "left", items: ["roy", "char-5"] },
+        { title: "The Families Lorebooks", align: "left", items: ["lore-1"] },
+        { title: "MKK", align: "left", items: ["roy", "char-5"] },
+        { title: "MKK Lorebooks", align: "left", items: ["lore-1"] }
+      ]
+    },
+    "blackjack": {
+      title: "BlackJack Cards",
+      sections: [
+        { title: "The Families", align: "left", items: ["roy", "char-5"] },
+        { title: "The Families Lorebooks", align: "left", items: ["lore-1"] },
+        { title: "MKK", align: "left", items: ["roy", "char-5"] },
+        { title: "MKK Lorebooks", align: "left", items: ["lore-1"] }
+      ]
+    },
+    "dreams": {
+      title: "American Dream Cards",
+      sections: [
+        { title: "Wild West", align: "left", items: ["char-3", "char-6"] },
+        { title: "Wild West Lorebooks", align: "left", items: ["lore-2", "lore-3"] }
       ]
     }
   },
